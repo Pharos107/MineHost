@@ -9,7 +9,7 @@
 
 Repo private nên runner của GitHub chỉ có khoảng 7 GB RAM và bị giới hạn phút chạy. Một modpack lớn
 cần tới 10 GB RAM và vài phút mỗi lần bật. Workflow `modpacks` vì vậy chạy trên một runner đặt ở
-máy thử nghiệm, lúc 04:00 giờ Việt Nam, lần lượt từng pack.
+máy thử nghiệm, lần lượt từng pack, khi có người bấm chạy ([lịch hằng đêm đã bỏ](kiem-thu-va-ci.md#ci-chạy-khi-nào)).
 
 Máy này còn chạy dịch vụ thật (một server Minecraft có người chơi và vài dịch vụ khác), nên runner
 bị nhốt trong một unit systemd có giới hạn chặt.
@@ -73,7 +73,8 @@ Script dừng và xóa unit, hủy đăng ký runner trên GitHub, xóa user `mh
 ## Khi có sự cố
 
 - Xem log: `journalctl -u mh-runner -n 200`.
-- Server thật bị chậm lúc 04:00: hạ `CPUWeight` hoặc dời giờ chạy trong `modpacks.yml`.
+- Server thật bị chậm khi workflow chạy: hạ `CPUWeight`, đổi `AllowedCPUs` sang nhân E (8–11) hoặc chỉ
+  chạy lúc không ai chơi.
 - Sửa giới hạn trong script thì áp vào máy bằng `sudo bash scripts/modpack-runner.sh update` (không
   cần token; job đang chạy bị hủy).
 - Test bị kill vì RAM (`memory.events` có `oom_kill`): pack đó cần quá 12 GB, giảm RAM của pack

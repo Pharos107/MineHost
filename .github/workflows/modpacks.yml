@@ -1,11 +1,9 @@
 # Cài và bật tới `Done` từng modpack trong tests/modpacks.toml (spec P3 mục 9.2).
 # Chạy trên runner tự host (docs/ops/runner-modpack.md), lần lượt từng pack.
+# Chỉ chạy tay: lịch hằng đêm bỏ từ 2026-12-19 vì tranh nhân CPU mạnh với server thật trên máy runner.
 name: Modpacks
 
 on:
-  schedule:
-    # 04:00 giờ Việt Nam (UTC+7), lúc server thật trên máy runner ít người chơi nhất.
-    - cron: "0 21 * * *"
   workflow_dispatch:
     inputs:
       packs:
