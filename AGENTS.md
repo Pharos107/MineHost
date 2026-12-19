@@ -16,8 +16,8 @@ giai đoạn trong `docs/specs/` và ADR trong `docs/adr/` là bản đúng. M�
 - Spec P4 đã duyệt: [spec P4](docs/specs/p4-truy-cap-internet.md), [kế hoạch PR](docs/specs/p4-ke-hoach-pr.md),
   [kết quả khảo sát](docs/specs/p4-khao-sat.md). Làm theo thứ tự trong kế hoạch.
 - P3 đã xong, phát hành `v0.5.0` ([spec P3](docs/specs/p3-mod-va-modpack.md),
-  [kế hoạch PR](docs/specs/p3-ke-hoach-pr.md)). Workflow `modpacks` vẫn chạy hằng đêm; đêm nào đỏ thì
-  sửa trước việc của P4. Không có `v0.4.0`; tag `v0.3.0` chỉ để nháp.
+  [kế hoạch PR](docs/specs/p3-ke-hoach-pr.md)). Workflow `modpacks` không còn chạy hằng đêm, chỉ chạy
+  tay ([kiểm thử và CI](docs/ops/kiem-thu-va-ci.md#ci-chạy-khi-nào)); lần nào đỏ thì sửa trước việc của P4. Không có `v0.4.0`; tag `v0.3.0` chỉ để nháp.
 - Còn mở từ P1: lần thử tay 5 phút trên Windows mới cài
   ([kết quả thử tay](docs/specs/p1-ket-qua-thu-tay.md)). Lỗi tìm được ở đó sửa trước việc của P4.
 - Quyết định từ P1–P3 vẫn giữ: chưa dùng SQLite (ADR 0004); chỉ dùng Java do MineHost tải; icon khay

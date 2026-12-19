@@ -114,7 +114,7 @@ Spec gốc viết trước khi code. Các điểm dưới đây code (và spec g
 | Sửa file bằng CodeMirror | Ô văn bản thường, không tô màu cú pháp (spec P2 mục 11) |
 | Mỗi server có file `.lock` | Một khóa cho cả thư mục dữ liệu (`minehost.lock`), cộng dấu `.running` cho từng server |
 | Phát hành bằng `cargo-dist`, có MSI, checksum và chữ ký | Workflow riêng: zip và tar.gz kèm `.sha256`, không ký ([ops/phat-hanh.md](../ops/phat-hanh.md)) |
-| Test dùng `cargo-nextest`, `insta`; API thật chạy hằng đêm; fuzz hằng tuần | `cargo test`; không có workflow chạy theo lịch nào ([ops/kiem-thu-va-ci.md](../ops/kiem-thu-va-ci.md)) |
+| Test dùng `cargo-nextest`, `insta`; API thật chạy hằng đêm; fuzz hằng tuần | `cargo test`; chỉ fuzz chạy theo lịch (hằng tuần) ([ops/kiem-thu-va-ci.md](../ops/kiem-thu-va-ci.md)) |
 | CHANGELOG sinh tự động | Không có file CHANGELOG; ghi chú phát hành do GitHub sinh |
 | Không chạy dưới root hoặc Administrator | Code không kiểm tra điều này |
 | Chỉ tải từ danh sách domain được phép | Chỉ khi người gọi truyền `HostAllowlist` (mod, modpack, loader của P3; skin của P2). Mojang, Paper, Purpur, Adoptium vẫn tải theo URL do provider ghi |

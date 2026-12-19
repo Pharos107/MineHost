@@ -1,13 +1,14 @@
 # Kiểm thử và CI
 
-- Khớp `.github/workflows/` tới: 2026-11-11 (`origin/main` ở `6a03ff8`)
+- Khớp `.github/workflows/` tới: 2026-12-19 (`origin/main` ở `042c5a4`)
 - Lệnh chạy trên máy: [AGENTS.md](../../AGENTS.md#lệnh-thường-dùng).
 
 ## CI chạy khi nào
 
 **Chỉ khi có người bấm chạy.** `ci.yml` có duy nhất trigger `workflow_dispatch`; đẩy code hay mở PR
-không tự chạy gì. Chạy theo lịch chỉ có `fuzz.yml` (Chủ nhật) và `modpacks.yml` (04:00 giờ Việt Nam
-mỗi ngày, trên runner tự host). `release.yml` chạy khi đẩy tag `v*` và chỉ build, không chạy test.
+không tự chạy gì. Chạy theo lịch chỉ có `fuzz.yml` (Chủ nhật). `modpacks.yml` cũng chỉ chạy tay:
+lịch 04:00 hằng đêm đã bỏ từ 2026-12-19, vì runner tự host nằm cùng máy với server Minecraft thật và
+tranh nhân CPU mạnh với nó. `release.yml` chạy khi đẩy tag `v*` và chỉ build, không chạy test.
 
 Chạy CI cho một nhánh trước khi merge:
 
